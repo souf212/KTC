@@ -49,7 +49,7 @@ export interface NocSummary {
 
 @Injectable({ providedIn: 'root' })
 export class NocDashboardService {
-  private readonly BASE = 'http://localhost:5239/api/noc';
+  private readonly BASE = '/api/noc';
   private http = inject(HttpClient);
 
   getSummary(from?: Date, to?: Date): Observable<NocSummary> {

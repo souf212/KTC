@@ -1,4 +1,4 @@
-import { Injectable, inject } from '@angular/core';
+﻿import { Injectable, inject } from '@angular/core';
 import {
   HubConnection,
   HubConnectionBuilder,
@@ -7,8 +7,7 @@ import {
 } from '@microsoft/signalr';
 import { AuthService } from './auth.service';
 
-/** Même origine que l’API REST (voir AtmService). */
-const API_ORIGIN = 'http://localhost:5239';
+const API_ORIGIN = '';
 
 /**
  * Connexion au hub `/hubs/monitoring` avec authentification JWT.

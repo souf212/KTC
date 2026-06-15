@@ -11,7 +11,7 @@ import { Observable } from 'rxjs';
 @Injectable({ providedIn: 'root' })
 export class AtmService {
   private readonly http = inject(HttpClient);
-  private readonly BASE = 'http://localhost:5239/api/atm';
+  private readonly BASE = '/api/atm';
 
   // ── Clients / ATMs ────────────────────────────────────────────────────────
 

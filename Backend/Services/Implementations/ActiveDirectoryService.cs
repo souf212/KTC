@@ -12,15 +12,18 @@ namespace KtcWeb.Infrastructure.ExternalServices
     public class ActiveDirectoryService
     {
         private readonly string _domainName;
+        private readonly string? _domainController;
         private readonly IConfiguration _configuration;
 
         public ActiveDirectoryService(IConfiguration configuration)
         {
             _configuration = configuration;
-            _domainName = _configuration["ActiveDirectorySettings:DomainName"] 
+            _domainName = _configuration["ActiveDirectorySettings:DomainName"]
                           ?? throw new InvalidOperationException("ActiveDirectorySettings:DomainName n'est pas configuré dans appsettings.json");
+            _domainController = _configuration["ActiveDirectorySettings:DomainController"];
 
             Console.WriteLine($"[AD Service] Domaine DNS configuré : {_domainName}");
+            Console.WriteLine($"[AD Service] Contrôleur de domaine : {_domainController ?? "(résolution DNS)"}");
         }
 
         /// <summary>
@@ -33,7 +36,8 @@ namespace KtcWeb.Infrastructure.ExternalServices
         Console.WriteLine($"[DEBUG Auth] Tentative pour '{username}' sur domaine '{_domainName}'");
         Console.WriteLine($"[DEBUG Auth] Username length={username.Length}, Password length={password.Length}");
 
-        using (var context = new PrincipalContext(ContextType.Domain, _domainName))
+        var server = _domainController ?? _domainName;
+        using (var context = new PrincipalContext(ContextType.Domain, server))
         {
             Console.WriteLine($"[DEBUG Auth] PrincipalContext créé avec succès → domaine accessible");
 
@@ -71,7 +75,7 @@ namespace KtcWeb.Infrastructure.ExternalServices
                 {
                     // Tente de trouver l'utilisateur sans auth pour vérifier s'il existe
                     // (nécessite que le serveur soit accessible, ce qui est déjà prouvé)
-                    using var readCtx = new PrincipalContext(ContextType.Domain, _domainName);
+                    using var readCtx = new PrincipalContext(ContextType.Domain, server);
                     var userPrincipal = UserPrincipal.FindByIdentity(readCtx, IdentityType.SamAccountName, username);
                     if (userPrincipal == null)
                     {
@@ -119,7 +123,8 @@ public List<string> GetRoles(string username, string password)
     {
         Console.WriteLine($"[DEBUG GetRoles] === Début pour {username} ===");
 
-        using (var context = new PrincipalContext(ContextType.Domain, _domainName, username, password))
+        var server = _domainController ?? _domainName;
+        using (var context = new PrincipalContext(ContextType.Domain, server, null, username, password))
         {
             var user = UserPrincipal.FindByIdentity(context, IdentityType.SamAccountName, username);
             if (user == null)

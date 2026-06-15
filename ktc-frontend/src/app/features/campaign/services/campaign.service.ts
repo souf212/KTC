@@ -23,8 +23,8 @@ export interface MarketingStateDto {
 @Injectable({ providedIn: 'root' })
 export class CampaignService {
   private readonly http      = inject(HttpClient);
-  private readonly apiUrl    = 'http://localhost:5239/api/campaign';
-  private readonly atmApiUrl = 'http://localhost:5239/api/atm';
+  private readonly apiUrl    = '/api/campaign';
+  private readonly atmApiUrl = '/api/atm';
 
   // ── Businesses (GET /api/atm/businesses) ───────────────────────────────────
   getAllBusinesses(): Observable<BusinessDto[]> {

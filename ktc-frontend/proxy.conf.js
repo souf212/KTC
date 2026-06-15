@@ -13,6 +13,7 @@ module.exports = {
     target: 'http://localhost:3000',
     secure: false,
     changeOrigin: true,
+    ws: true,
     configure: stripSecurityHeaders
   },
   // Assets Grafana statiques
@@ -22,12 +23,18 @@ module.exports = {
     changeOrigin: true,
     configure: stripSecurityHeaders
   },
-  // Grafana REST API
+  // Backend REST API
   '/api': {
-    target: 'http://localhost:3000',
+    target: 'http://localhost:5239',
+    secure: false,
+    changeOrigin: true
+  },
+  // Backend SignalR WebSocket
+  '/hubs': {
+    target: 'http://localhost:5239',
     secure: false,
     changeOrigin: true,
-    configure: stripSecurityHeaders
+    ws: true
   },
   // Grafana 13 k8s-style APIs
   '/apis': {

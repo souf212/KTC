@@ -11,7 +11,7 @@ import { ClientAtm } from '../../atm/services/atm.service';
 })
 export class GroupService {
   private readonly http = inject(HttpClient);
-  private readonly apiUrl = 'http://localhost:5239/api/group';
+  private readonly apiUrl = '/api/group';
   private readonly groupModifiedSubject = new Subject<number>();
 
   groupModified$ = this.groupModifiedSubject.asObservable();

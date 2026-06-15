@@ -46,7 +46,7 @@ interface BranchNode {
 })
 export class SidebarComponent implements OnInit {
 
-  private apiBase = 'http://localhost:5239/api';
+  private apiBase = '/api';
 
   activeTab = signal<'groups' | 'hierarchy'>('groups');
 

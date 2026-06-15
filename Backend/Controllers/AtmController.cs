@@ -32,8 +32,7 @@ namespace KtcWeb.API.Controllers
             if (media == null) return NotFound(new { message = "Media introuvable" });
             return File(media.Stream, media.ContentType, media.FileName);
         }
-
-        // ── Availability ───────────────────────────────────────────────────────
+ 
 
         [HttpGet("clients/{id}/availability")]
         public async Task<ActionResult<AtmAvailabilityReportDto>> GetAvailability(

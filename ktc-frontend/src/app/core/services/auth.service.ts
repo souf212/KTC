@@ -16,7 +16,7 @@ export const AD_ROLES = {
 
 @Injectable({ providedIn: 'root' })
 export class AuthService {
-  private readonly API_URL = 'http://localhost:5239/api/auth/login';
+  private readonly API_URL = '/api/auth/login';
 
   // ── State réactif ──────────────────────────────────────────────────────────
   private readonly tokenSignal = signal<string | null>(this.getStoredToken());

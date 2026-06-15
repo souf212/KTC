@@ -6,9 +6,9 @@ import { TicketSearchCriteria, TicketSearchResult, TicketTypeLookupDto, ErrorCod
 @Injectable({ providedIn: 'root' })
 export class TicketSearchService {
   private readonly http = inject(HttpClient);
-  private readonly apiUrl = 'http://localhost:5239/api/ticket';
-  private readonly atmApiUrl = 'http://localhost:5239/api/atm';
-  private readonly groupApiUrl = 'http://localhost:5239/api/group';
+  private readonly apiUrl = '/api/ticket';
+  private readonly atmApiUrl = '/api/atm';
+  private readonly groupApiUrl = '/api/group';
 
   getGroups(): Observable<GroupDto[]> {
     return this.http.get<GroupDto[]>(this.groupApiUrl);
